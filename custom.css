@@ -1,0 +1,16 @@
+/* Remove Orca's forced 80% chat surface veil while Backdrop is active. */
+:root[data-theme-background]
+  :is(
+    [data-terminal-chat-pane],
+    [data-structured-agent-session-overlay-tab-id],
+    [data-room-overlay-tab-id]
+  )
+  [data-native-chat-root] {
+  background-color: transparent !important;
+}
+
+/* Hide the workspace shell border while Backdrop is active. */
+:root[data-theme-background] [data-shell-card] [data-workspace-shell-content] {
+  border: none !important;
+  margin-bottom: 0 !important;
+}

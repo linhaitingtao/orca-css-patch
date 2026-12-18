@@ -1,0 +1,8 @@
+{
+  "name": "orca-css-patch",
+  "private": true,
+  "description": "Inject user CSS into Windows Orca desktop windows.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
