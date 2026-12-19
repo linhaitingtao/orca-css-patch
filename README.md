@@ -1,11 +1,15 @@
 # orca-css-patch
 
-给 Windows 版 Orca 加上用户 CSS 注入。补丁只修改 `resources\app.asar` 里的
-`out/main/index.js`，让 Orca 的桌面窗口加载 `%APPDATA%\orca\custom.css`。
+给 Windows 版 Orca 加上用户 CSS 注入，并将原生窗口控制按钮的背景透明化。补丁只修改
+`resources\app.asar` 里的 `out/main/index.js`，让 Orca 的桌面窗口加载
+`%APPDATA%\orca\custom.css`，同时保留系统原生按钮和 Windows Snap Layouts。
 
 - CSS 以 Electron 的 `user` origin 注入，`!important` 可以覆盖 Orca 自带样式。
 - 只注入 Orca 自己的 `file://.../app.asar/out/renderer/*.html` 窗口，不注入内置浏览器标签页和外部网页。
 - 修改 `custom.css` 后自动重新注入，不需要重启；新建或重新加载窗口时也会自动注入。
+- 保留 Windows 原生最小化、最大化/还原和关闭按钮，但把 Electron
+  `setTitleBarOverlay` 的背景色强制设为透明，图标颜色和高度仍跟随 Orca 原逻辑，
+  让下方 CSS 毛玻璃直接透到按钮后面。
 - 其他 `app.asar` 文件保持原字节不变。第一次打补丁时原文件备份为 `resources\app.asar.bak`。
 
 这是非官方补丁，升级 Orca 后会被覆盖；升级后重新运行 `apply-css-patch.cmd` 即可。
@@ -51,6 +55,8 @@ Copy-Item .\custom.css "$env:APPDATA\orca\custom.css" -Force
 - 自动隐藏的应用栏悬停在内容之上，使用更厚的独立浮层：`rgb(16 17 22 / 84%)`、
   `blur(24px)` 和 `saturate(110%)`，并带有细边框与阴影。CSS 的 `backdrop-filter`
   不能叠加两次，所以这里提高深色底的不透明度，防止后景文字透出后干扰图标。
+- 右上角三大金刚继续由 Electron/Windows 原生绘制，因此不属于网页 DOM；主进程补丁只把
+  它们的背景改为 `#00000000`，悬停和 Snap Layouts 仍由系统处理。
 
 这些样式只控制 Orca 渲染层中的透明度和背景模糊，不会改变 Electron 原生窗口的
 Windows Acrylic/Mica 材质，也不会产生桌面透显。

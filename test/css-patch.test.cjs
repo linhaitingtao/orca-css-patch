@@ -85,7 +85,7 @@ function runTool(args, language = "zh") {
 
 test("patches the main entry and reverses cleanly", () => {
   const patched = tool.patchSource(ORIGINAL_MAIN);
-  assert.ok(patched.includes("[orca-css-patch v1]"));
+  assert.ok(patched.includes("[orca-css-patch v2]"));
   assert.equal(tool.unpatchSource(patched), ORIGINAL_MAIN);
 });
 
@@ -99,7 +99,7 @@ test("applies to an install, keeps a backup, and leaves other files untouched", 
   const before = fs.readFileSync(asarPath);
   const first = runTool([asarPath]);
   assert.equal(first.code, 0, first.output);
-  assert.ok(readFile(asarPath, MAIN).startsWith("/* orca entry prelude */\n// [orca-css-patch v1]"));
+  assert.ok(readFile(asarPath, MAIN).startsWith("/* orca entry prelude */\n// [orca-css-patch v2]"));
   assert.equal(fs.readFileSync(`${asarPath}.bak`).compare(before), 0);
   assert.equal(readFile(asarPath, "zz-last.txt"), "after main\n");
 
@@ -111,6 +111,24 @@ test("applies to an install, keeps a backup, and leaves other files untouched", 
   const restored = runTool([asarPath, "--restore"]);
   assert.equal(restored.code, 0, restored.output);
   assert.equal(readFile(asarPath, MAIN), ORIGINAL_MAIN);
+  fs.rmSync(path.dirname(asarPath), { recursive: true, force: true });
+});
+
+test("upgrades an existing v1 patch without replacing the original backup", () => {
+  const asarPath = makeInstall(ORIGINAL_MAIN);
+  const original = fs.readFileSync(asarPath);
+  fs.writeFileSync(`${asarPath}.bak`, original);
+  const archive = tool.readArchive(asarPath);
+  const v1Source = tool
+    .patchSource(ORIGINAL_MAIN)
+    .replace("[orca-css-patch v2]", "[orca-css-patch v1]");
+  fs.writeFileSync(asarPath, tool.writeArchive(archive, MAIN, Buffer.from(v1Source)));
+
+  const result = runTool([asarPath]);
+  assert.equal(result.code, 0, result.output);
+  assert.match(result.output, /升级到 v2/);
+  assert.ok(readFile(asarPath, MAIN).includes("[orca-css-patch v2]"));
+  assert.equal(fs.readFileSync(`${asarPath}.bak`).compare(original), 0);
   fs.rmSync(path.dirname(asarPath), { recursive: true, force: true });
 });
 
@@ -180,6 +198,48 @@ test("injects custom.css into app windows and skips other pages", async () => {
     assert.equal(inserted.length, 2, "editing custom.css should re-inject it");
     assert.equal(inserted[1].css, ":root { --second: 2; }\n");
     assert.ok(removed.includes("css-1"));
+  } finally {
+    app.emit("will-quit");
+    fs.rmSync(userData, { recursive: true, force: true });
+  }
+});
+
+test("forces the native title bar overlay transparent while preserving its icon color and height", () => {
+  const userData = fs.mkdtempSync(path.join(os.tmpdir(), "orca-css-overlay-"));
+  const app = new EventEmitter();
+  app.getPath = () => userData;
+  const calls = [];
+  const fakeRequire = (id) => (id === "electron" ? { app } : require(id));
+
+  vm.runInNewContext(tool.CSS_SNIPPET, {
+    require: fakeRequire,
+    process: { env: { ORCA_USER_DATA_PATH: userData } },
+    console,
+    URL,
+  });
+
+  try {
+    const window = {
+      setTitleBarOverlay(options) {
+        calls.push(options);
+      },
+    };
+    app.emit("browser-window-created", {}, window);
+    window.setTitleBarOverlay({
+      color: "#18181b",
+      symbolColor: "#ffffff",
+      height: 35,
+    });
+    window.setTitleBarOverlay({
+      color: "#ffffff",
+      symbolColor: "#0a0a0a",
+      height: 44,
+    });
+
+    assert.deepEqual(JSON.parse(JSON.stringify(calls)), [
+      { color: "#00000000", symbolColor: "#ffffff", height: 35 },
+      { color: "#00000000", symbolColor: "#0a0a0a", height: 44 },
+    ]);
   } finally {
     app.emit("will-quit");
     fs.rmSync(userData, { recursive: true, force: true });

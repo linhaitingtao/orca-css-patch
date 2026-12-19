@@ -9,11 +9,11 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 
 const MAIN = "out/main/index.js";
-const MARKER = "[orca-css-patch v1]";
+const MARKER = "[orca-css-patch v2]";
 const ANY_MARKER = "[orca-css-patch";
 const ANCHOR = "module.exports = require('./main-runtime.js')";
 
-const CSS_SNIPPET = String.raw`// [orca-css-patch v1] Inject user CSS into Orca's desktop windows.
+const CSS_SNIPPET = String.raw`// [orca-css-patch v2] Inject user CSS and make Orca's native title bar overlay transparent.
 ;(() => {
   try {
     const { app } = require('electron')
@@ -23,6 +23,23 @@ const CSS_SNIPPET = String.raw`// [orca-css-patch v1] Inject user CSS into Orca'
     const cssPath = process.env.ORCA_USER_CSS || path.join(userData, 'custom.css')
     const watched = new Set()
     const states = new WeakMap()
+    const overlayWrapped = new WeakSet()
+
+    const wrapTitleBarOverlay = (window) => {
+      if (!window || typeof window.setTitleBarOverlay !== 'function' || overlayWrapped.has(window)) return
+      try {
+        const original = window.setTitleBarOverlay
+        window.setTitleBarOverlay = function (options) {
+          if (!options || typeof options !== 'object') return original.call(window, options)
+          return original.call(window, { ...options, color: '#00000000' })
+        }
+        overlayWrapped.add(window)
+      } catch (error) {
+        console.warn('[orca-css-patch] could not make the native title bar overlay transparent:', error)
+      }
+    }
+
+    app.on('browser-window-created', (_event, window) => wrapTitleBarOverlay(window))
 
     const readCss = () => {
       try {
