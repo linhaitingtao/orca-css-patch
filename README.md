@@ -66,3 +66,7 @@ node --test
 
 测试使用合成的 asar，覆盖打补丁、重复执行、备份、还原、锚点不匹配，
 以及模拟 Electron 窗口的 CSS 注入和热更新。
+
+## 许可证
+
+本项目采用 [MIT License](LICENSE)。

@@ -1,6 +1,7 @@
 {
   "name": "orca-css-patch",
   "private": true,
+  "license": "MIT",
   "description": "Inject user CSS into Windows Orca desktop windows.",
   "scripts": {
     "test": "node --test"
