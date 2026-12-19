@@ -153,11 +153,3 @@
   [data-app-left-column].w-0 {
   z-index: 60 !important;
 }
-
-/* Blur scrolled content behind sticky project headers without an opaque strip. */
-:root[data-theme-background]:not([data-reduce-effects]) [data-shell-card] [data-app-left-column]
-  [data-worktree-sticky-header][data-worktree-sticky-header-active] {
-  background-color: transparent !important;
-  -webkit-backdrop-filter: blur(18px) saturate(125%) !important;
-  backdrop-filter: blur(18px) saturate(125%) !important;
-}
