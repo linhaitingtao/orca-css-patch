@@ -63,6 +63,43 @@
   backdrop-filter: blur(18px) saturate(125%) !important;
 }
 
+/* One continuous glass layer for the right sidebar, including its activity bar. */
+:root[data-theme-background]:not([data-reduce-effects]) [data-shell-card]
+  [data-right-sidebar-open] {
+  background-color: rgb(18 18 22 / 30%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(125%) !important;
+  backdrop-filter: blur(18px) saturate(125%) !important;
+}
+
+:root[data-theme-background]:not([data-reduce-effects]) [data-shell-card]
+  [data-right-sidebar-open]
+  :is(
+    [data-right-sidebar-panel-column],
+    [data-right-sidebar-panel-card],
+    [data-right-sidebar-panel],
+    .side-activity-bar-windows-inset,
+    .right-sidebar-activity-strip,
+    .right-sidebar-header-drag
+  ) {
+  background-color: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Some right-sidebar pages paint their root with bg-sidebar (e.g. AI Vault). */
+:root[data-theme-background]:not([data-reduce-effects]) [data-shell-card]
+  [data-right-sidebar-panel]
+  .bg-sidebar {
+  background-color: transparent !important;
+}
+
+/* Plugin panels live in a guest webview/iframe; let the host glass show through. */
+:root[data-theme-background]:not([data-reduce-effects]) [data-shell-card]
+  [data-plugin-panel-surface]
+  :is(iframe, webview)[title="Backdrop"].bg-background {
+  background-color: transparent !important;
+}
+
 :root[data-theme-background]:not([data-reduce-effects]) [data-shell-card] [data-app-left-column] :is(
   .titlebar-left,
   .titlebar-left-floating,
@@ -88,6 +125,17 @@
   box-shadow:
     0 12px 32px rgb(0 0 0 / 30%),
     inset 0 1px 0 rgb(255 255 255 / 6%) !important;
+}
+
+/*
+ * Backdrop-filter makes the collapsed left column a stacking context. Raise
+ * that zero-width column so its floating titlebar controls (including the
+ * workspace expand button) paint above the workspace sheet instead of
+ * disappearing underneath it.
+ */
+:root[data-theme-background]:not([data-reduce-effects]) [data-shell-card]
+  [data-app-left-column].w-0 {
+  z-index: 60 !important;
 }
 
 /* Blur scrolled content behind sticky project headers without an opaque strip. */
