@@ -14,25 +14,43 @@
 
 1. 完全退出 Orca。
 2. 双击 `apply-css-patch.cmd`。
-3. 把需要的样式写进 `%APPDATA%\orca\custom.css`。
+3. 把仓库里的 `custom.css` 同步到 `%APPDATA%\orca\custom.css`。
 4. 重新打开 Orca。
+
+已经运行时也可以直接同步，补丁会自动重新注入，不需要重启：
+
+```powershell
+Copy-Item .\custom.css "$env:APPDATA\orca\custom.css" -Force
+```
 
 还原原版时，完全退出 Orca 后双击 `restore-original.cmd`。
 
-## 消除 Backdrop 的灰色聊天蒙层
+## 当前样式效果
 
-Orca 的原生聊天区会强制叠加至少 80% 的 `--chat-canvas`。在
-`%APPDATA%\orca\custom.css` 中加入：
+仓库中的 `custom.css` 是当前使用的样式备份。这些效果只在启用 Backdrop
+主题（`data-theme-background`）且未开启“减少视觉效果”时生效：
 
-```css
-:root[data-theme-background]
-  :is([data-terminal-chat-pane], [data-structured-agent-session-overlay-tab-id], [data-room-overlay-tab-id])
-  [data-native-chat-root] {
-  background-color: transparent !important;
-}
-```
+- 去掉原生聊天区强制叠加的 80% 灰色蒙层，同时保留输入框、代码块和卡片自己的背景。
+- 通过 `--shell-card-inset: 0px` 收起工作区外壳的内边距，而不是覆盖 `margin`、`padding`
+  或右栏负边距，避免影响应用栏和整体布局。
+- 为顶部标签栏、标题栏和左侧工作区提供透明毛玻璃效果。固定状态下的统一玻璃层使用
+  `rgb(18 18 22 / 30%)`、`blur(18px)` 和 `saturate(125%)`。
+- 将应用栏、左侧工作区及标题区域合并为一层连续的玻璃；内部子区域保持透明，项目操作区、
+  活动高亮和边框改用半透明颜色，避免出现孤立的深色矩形或横条。
+- 为吸顶项目标题增加背景模糊，滚动内容不会在标题后方形成实色横条。
+- 自动隐藏的应用栏悬停在内容之上，使用更厚的独立浮层：`rgb(16 17 22 / 84%)`、
+  `blur(24px)` 和 `saturate(110%)`，并带有细边框与阴影。CSS 的 `backdrop-filter`
+  不能叠加两次，所以这里提高深色底的不透明度，防止后景文字透出后干扰图标。
 
-输入框、代码块和卡片仍有自己的背景色，只有铺满整个聊天区的灰色蒙层会被去掉。
+这些样式只控制 Orca 渲染层中的透明度和背景模糊，不会改变 Electron 原生窗口的
+Windows Acrylic/Mica 材质，也不会产生桌面透显。
+
+需要调整玻璃强度时，主要修改 `custom.css` 中的两组参数：
+
+| 区域 | 底色 | 模糊 | 饱和度 |
+| --- | --- | --- | --- |
+| 固定顶部栏与左侧统一玻璃 | `rgb(18 18 22 / 30%)` | `18px` | `125%` |
+| 自动隐藏的浮动应用栏 | `rgb(16 17 22 / 84%)` | `24px` | `110%` |
 
 ## 开发
 
