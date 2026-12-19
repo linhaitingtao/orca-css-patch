@@ -9,6 +9,22 @@
   background-color: transparent !important;
 }
 
+/* Let the themed background show through the empty workspace landing page. */
+:root[data-theme-background]:not([data-reduce-effects])
+  .app-layout[data-landing]
+  [data-shell-card]
+  [data-workspace-shell-content] {
+  background-color: transparent !important;
+}
+
+:root[data-theme-background]:not([data-reduce-effects])
+  .app-layout[data-landing]
+  [data-shell-card]
+  [data-app-page-column]
+  > div.bg-background {
+  background-color: transparent !important;
+}
+
 /* Collapse the shell-card inset through Orca's own layout variable. */
 :root[data-theme-background] {
   --shell-card-inset: 0px !important;
