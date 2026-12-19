@@ -14,10 +14,12 @@
 
 1. 完全退出 Orca。
 2. 双击 `apply-css-patch.cmd`。
-3. 把仓库里的 `custom.css` 同步到 `%APPDATA%\orca\custom.css`。
+3. 双击 `sync-custom-css.cmd`，把仓库里的 `custom.css` 覆盖到
+   `%APPDATA%\orca\custom.css`。
 4. 重新打开 Orca。
 
-已经运行时也可以直接同步，补丁会自动重新注入，不需要重启：
+已经运行时也可以直接双击 `sync-custom-css.cmd` 同步，补丁会自动重新注入，
+不需要重启。也可以在终端中手动复制：
 
 ```powershell
 Copy-Item .\custom.css "$env:APPDATA\orca\custom.css" -Force
