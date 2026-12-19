@@ -25,3 +25,22 @@
 :root[data-theme-background] [data-shell-card] [data-right-sidebar-open] {
   margin-right: 0 !important;
 }
+
+/* 为标题栏和工作区添加透明和毛玻璃效果，配合backdrop插件，可以实现壁纸透出 */
+/* 
+  30% 控制底色不透明度；改成 transparent 可完全透明。
+  18px 控制模糊强度。 
+*/
+:root[data-theme-background]:not([data-reduce-effects]) [data-shell-card] :is(
+  .titlebar,
+  .titlebar-left,
+  .titlebar-left-floating,
+  [data-sidebar-content-shell],
+  [data-tab-group-strip-id],
+  [data-creation-tab-strip],
+  [data-teammate-viewing-row]
+) {
+  background-color: rgb(18 18 22 / 30%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(125%) !important;
+  backdrop-filter: blur(18px) saturate(125%) !important;
+}
