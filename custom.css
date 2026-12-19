@@ -12,5 +12,16 @@
 /* Hide the workspace shell border while Backdrop is active. */
 :root[data-theme-background] [data-shell-card] [data-workspace-shell-content] {
   border: none !important;
-  margin-bottom: 0 !important;
+  margin: 0 !important;
+}
+
+/* Remove the workspace shell's 6 px right inset (padding and inset shadow) while Backdrop is active. */
+:root[data-theme-background] .app-shell-frame[data-shell-card] {
+  padding-right: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Keep the open right sidebar flush now that the shell no longer pads its right edge. */
+:root[data-theme-background] [data-shell-card] [data-right-sidebar-open] {
+  margin-right: 0 !important;
 }
