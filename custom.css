@@ -9,28 +9,39 @@
   background-color: transparent !important;
 }
 
-/* Hide the workspace shell border while Backdrop is active. */
+/* Collapse the shell-card inset through Orca's own layout variable. */
+:root[data-theme-background] {
+  --shell-card-inset: 0px !important;
+}
+
 :root[data-theme-background] [data-shell-card] [data-workspace-shell-content] {
   border: none !important;
-  margin: 0 !important;
 }
 
-/* Remove the workspace shell's 6 px right inset (padding and inset shadow) while Backdrop is active. */
-:root[data-theme-background] .app-shell-frame[data-shell-card] {
-  padding-right: 0 !important;
-  box-shadow: none !important;
+/*
+ * Keep the app rail, sidebar, and their headers on one glass surface.
+ * Orca paints these internal blocks with the same sidebar token, so leaving
+ * the token opaque would create isolated dark rectangles over the glass.
+ */
+:root[data-theme-background]:not([data-reduce-effects]) [data-shell-card]
+  :is(
+    [data-app-left-column],
+    [data-sidebar-content-shell],
+    .titlebar-left,
+    .titlebar-left-floating
+  ) {
+  --worktree-sidebar: transparent !important;
+  --worktree-sidebar-accent: color-mix(in srgb, var(--foreground) 8%, transparent) !important;
+  --worktree-sidebar-active: color-mix(in srgb, var(--foreground) 9%, transparent) !important;
+  --worktree-sidebar-border: color-mix(in srgb, var(--foreground) 12%, transparent) !important;
+  --worktree-sidebar-ring: color-mix(in srgb, var(--foreground) 24%, transparent) !important;
+  --sidebar: transparent !important;
+  --sidebar-accent: color-mix(in srgb, var(--foreground) 8%, transparent) !important;
+  --sidebar-border: color-mix(in srgb, var(--foreground) 12%, transparent) !important;
+  --sidebar-ring: color-mix(in srgb, var(--foreground) 24%, transparent) !important;
 }
 
-/* Keep the open right sidebar flush now that the shell no longer pads its right edge. */
-:root[data-theme-background] [data-shell-card] [data-right-sidebar-open] {
-  margin-right: 0 !important;
-}
-
-/* 为标题栏和工作区添加透明和毛玻璃效果，配合backdrop插件，可以实现壁纸透出 */
-/* 
-  30% 控制底色不透明度；改成 transparent 可完全透明。
-  18px 控制模糊强度。 
-*/
+/* Glass for the top bars and standalone sidebar/header surfaces. */
 :root[data-theme-background]:not([data-reduce-effects]) [data-shell-card] :is(
   .titlebar,
   .titlebar-left,
@@ -41,6 +52,48 @@
   [data-teammate-viewing-row]
 ) {
   background-color: rgb(18 18 22 / 30%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(125%) !important;
+  backdrop-filter: blur(18px) saturate(125%) !important;
+}
+
+/* One continuous glass layer for the app rail and sidebar together. */
+:root[data-theme-background]:not([data-reduce-effects]) [data-shell-card] [data-app-left-column] {
+  background-color: rgb(18 18 22 / 30%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(125%) !important;
+  backdrop-filter: blur(18px) saturate(125%) !important;
+}
+
+:root[data-theme-background]:not([data-reduce-effects]) [data-shell-card] [data-app-left-column] :is(
+  .titlebar-left,
+  .titlebar-left-floating,
+  [data-sidebar-content-shell],
+  nav
+) {
+  background-color: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/*
+ * The auto-hidden rail floats above live content, so it needs a denser veil
+ * than the fixed rail. A softer saturation and deeper blur stop list text
+ * from bleeding through the icons.
+ */
+:root[data-theme-background]:not([data-reduce-effects]) [data-shell-card] [data-app-left-column]
+  [data-app-rail-auto-hide] > nav {
+  background-color: rgb(16 17 22 / 84%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(110%) !important;
+  backdrop-filter: blur(24px) saturate(110%) !important;
+  border: 1px solid rgb(255 255 255 / 10%) !important;
+  box-shadow:
+    0 12px 32px rgb(0 0 0 / 30%),
+    inset 0 1px 0 rgb(255 255 255 / 6%) !important;
+}
+
+/* Blur scrolled content behind sticky project headers without an opaque strip. */
+:root[data-theme-background]:not([data-reduce-effects]) [data-shell-card] [data-app-left-column]
+  [data-worktree-sticky-header][data-worktree-sticky-header-active] {
+  background-color: transparent !important;
   -webkit-backdrop-filter: blur(18px) saturate(125%) !important;
   backdrop-filter: blur(18px) saturate(125%) !important;
 }
