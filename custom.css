@@ -72,6 +72,16 @@
   backdrop-filter: blur(18px) saturate(125%) !important;
 }
 
+/*
+ * The status bar is mounted directly under .app-layout instead of inside the
+ * shell card, so it needs its own entry to share the same fixed glass layer.
+ */
+:root[data-theme-background]:not([data-reduce-effects]) [data-orca-status-bar] {
+  background-color: rgb(18 18 22 / 30%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(125%) !important;
+  backdrop-filter: blur(18px) saturate(125%) !important;
+}
+
 /* One continuous glass layer for the app rail and sidebar together. */
 :root[data-theme-background]:not([data-reduce-effects]) [data-shell-card] [data-app-left-column] {
   background-color: rgb(18 18 22 / 30%) !important;
