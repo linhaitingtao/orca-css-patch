@@ -35,6 +35,57 @@
 }
 
 /*
+ * The workspace meets the glass sidebar directly, so square off its left
+ * corners. Keep the right-side radius for the outer shell edge and leave
+ * cards and nested panes untouched.
+ */
+:root[data-theme-background]:not([data-reduce-effects]) [data-shell-card]
+  [data-workspace-shell-content],
+:root[data-theme-background]:not([data-reduce-effects]) [data-shell-card]
+  [data-workspace-shell-content]::before,
+:root[data-theme-background]:not([data-reduce-effects]) [data-shell-card]
+  [data-workspace-shell-content]::after {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+:root[data-theme-background]:not([data-reduce-effects]) [data-shell-card]
+  [data-workspace-shell-content][data-shell-card-below-header]
+  :is(
+    [data-tab-group-body-id],
+    [data-retained-pane-host],
+    [data-bot-paused-banner]
+  )[data-edge-left][data-edge-top] {
+  border-top-left-radius: 0 !important;
+}
+
+:root[data-theme-background]:not([data-reduce-effects]) [data-shell-card]
+  [data-workspace-shell-content][data-shell-card-below-header]
+  :is([data-tab-group-body-id], [data-retained-pane-host])[data-edge-left][data-edge-bottom] {
+  border-bottom-left-radius: 0 !important;
+}
+
+/*
+ * Keep the glass shell seamless. Only clear structural separators between the
+ * top-level app partitions; cards, controls, and nested panes keep their own
+ * borders.
+ */
+:root[data-theme-background]:not([data-reduce-effects]) [data-shell-card]
+  [data-workspace-shell-content]::after,
+:root[data-theme-background]:not([data-reduce-effects]) [data-shell-card] :is(
+    [data-right-sidebar-open] > :first-child,
+    [data-right-sidebar-open] .right-sidebar-header-drag,
+    [data-right-sidebar-open]
+      [data-right-sidebar-panel-card][data-activity-bar-position="side"],
+    [data-tab-group-strip-id][data-shell-top-strip],
+    [data-creation-tab-strip],
+    [data-sidebar-bots-split],
+    [data-sidebar-threads-split]
+  ) {
+  border-color: transparent !important;
+}
+
+/*
  * Keep the app rail, sidebar, and their headers on one glass surface.
  * Orca paints these internal blocks with the same sidebar token, so leaving
  * the token opaque would create isolated dark rectangles over the glass.
