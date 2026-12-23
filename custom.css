@@ -119,8 +119,8 @@
   [data-teammate-viewing-row]
 ) {
   background-color: rgb(18 18 22 / 30%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(125%) !important;
-  backdrop-filter: blur(18px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(5px) saturate(125%) !important;
+  backdrop-filter: blur(5px) saturate(125%) !important;
 }
 
 /*
@@ -129,23 +129,23 @@
  */
 :root[data-theme-background]:not([data-reduce-effects]) [data-orca-status-bar] {
   background-color: rgb(18 18 22 / 30%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(125%) !important;
-  backdrop-filter: blur(18px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(5px) saturate(125%) !important;
+  backdrop-filter: blur(5px) saturate(125%) !important;
 }
 
 /* One continuous glass layer for the app rail and sidebar together. */
 :root[data-theme-background]:not([data-reduce-effects]) [data-shell-card] [data-app-left-column] {
   background-color: rgb(18 18 22 / 30%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(125%) !important;
-  backdrop-filter: blur(18px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(5px) saturate(125%) !important;
+  backdrop-filter: blur(5px) saturate(125%) !important;
 }
 
 /* One continuous glass layer for the right sidebar, including its activity bar. */
 :root[data-theme-background]:not([data-reduce-effects]) [data-shell-card]
   [data-right-sidebar-open] {
   background-color: rgb(18 18 22 / 30%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(125%) !important;
-  backdrop-filter: blur(18px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(5px) saturate(125%) !important;
+  backdrop-filter: blur(5px) saturate(125%) !important;
 }
 
 :root[data-theme-background]:not([data-reduce-effects]) [data-shell-card]
@@ -178,8 +178,8 @@
 :root[data-theme-background]:not([data-reduce-effects]) [data-shell-card]
   [data-workspace-shell-content][data-shell-card-settings] {
   background-color: rgb(18 18 22 / 30%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(125%) !important;
-  backdrop-filter: blur(18px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(5px) saturate(125%) !important;
+  backdrop-filter: blur(5px) saturate(125%) !important;
 }
 
 :root[data-theme-background]:not([data-reduce-effects]) [data-shell-card]
