@@ -172,18 +172,33 @@
 
 /*
  * The auto-hidden rail floats above live content, so it needs a denser veil
- * than the fixed rail. A softer saturation and deeper blur stop list text
- * from bleeding through the icons.
+ * than the fixed rail. Keep the blur shared, then tune the surface colors per
+ * theme so the floating rail stays readable in both dark and light mode.
  */
 :root[data-theme-background]:not([data-reduce-effects]) [data-shell-card] [data-app-left-column]
   [data-app-rail-auto-hide] > nav {
-  background-color: rgb(16 17 22 / 84%) !important;
   -webkit-backdrop-filter: blur(24px) saturate(110%) !important;
   backdrop-filter: blur(24px) saturate(110%) !important;
+}
+
+:root.dark[data-theme-background]:not([data-reduce-effects]) [data-shell-card] [data-app-left-column]
+  [data-app-rail-auto-hide] > nav {
+  background-color: rgb(16 17 22 / 84%) !important;
   border: 1px solid rgb(255 255 255 / 10%) !important;
   box-shadow:
     0 12px 32px rgb(0 0 0 / 30%),
     inset 0 1px 0 rgb(255 255 255 / 6%) !important;
+}
+
+:root:not(.dark)[data-theme-background]:not([data-reduce-effects]) [data-shell-card]
+  [data-app-left-column]
+  [data-app-rail-auto-hide]
+  > nav {
+  background-color: rgb(255 255 255 / 88%) !important;
+  border: 1px solid rgb(0 0 0 / 10%) !important;
+  box-shadow:
+    0 12px 32px rgb(0 0 0 / 16%),
+    inset 0 1px 0 rgb(255 255 255 / 60%) !important;
 }
 
 /*
