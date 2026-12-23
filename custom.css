@@ -203,11 +203,11 @@
 
 /*
  * Backdrop-filter makes the collapsed left column a stacking context. Raise
- * that zero-width column so its floating titlebar controls (including the
- * workspace expand button) paint above the workspace sheet instead of
- * disappearing underneath it.
+ * the collapsed column whether the app rail is hidden (w-0) or still visible
+ * (the remaining 40px rail) so its floating titlebar controls paint above the
+ * workspace sheet, including when a tab strip is mounted.
  */
 :root[data-theme-background]:not([data-reduce-effects]) [data-shell-card]
-  [data-app-left-column].w-0 {
+  [data-app-left-column]:is(.w-0, :has(> [data-left-column-list].w-0)) {
   z-index: 60 !important;
 }
